@@ -6,31 +6,35 @@ import FormularioProduto from "./components/FormularioProduto";
 
 function App() {
   const [produtoSelecionadoId, setProdutoSelecionadoId] = useState(null);
+  const [token, setToken] = useState(null);
+  const [versaoLista, setVersaoLista] = useState(0);
+
+  function recarregarLista() {
+    setVersaoLista((v) => v + 1);
+  }
 
   if (produtoSelecionadoId) {
     return (
       <ProdutoDetalhe
         produtoId={produtoSelecionadoId}
         aoVoltar={() => setProdutoSelecionadoId(null)}
+        token={token}
+        aoAtualizar={recarregarLista}
       />
     );
   }
 
   return (
     <div style={{ fontFamily: "sans-serif", padding: "2rem" }}>
+      {!token && <LoginAdmin aoLogar={setToken} />}
+      {token && <FormularioProduto token={token} />}
       <h1>Catálogo do curso</h1>
-      <ListaDeProdutos aoSelecionarProduto={setProdutoSelecionadoId} />
+      <ListaDeProdutos
+        aoSelecionarProduto={setProdutoSelecionadoId}
+        versaoLista={versaoLista}
+      />
     </div>
   );
-  // const [ token, setToken] = useState(null)
-  
-  // return(
-  //  <div>
-  //   {!token && <LoginAdmin aoLogar={setToken}/>}
-  //   {token && <FormularioProduto token={token}/>}
-  //  </div>
-   
-  // )
 }
 
 export default App;

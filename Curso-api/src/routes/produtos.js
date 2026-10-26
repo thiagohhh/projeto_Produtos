@@ -12,7 +12,7 @@ const router = express.Router();
 router.get("/", (req, res) => {
   const { categoria, busca } = req.query;
   const pagina = Math.max(parseInt(req.query.pagina) || 1, 1);
-  const limite = Math.min(Math.max(parseInt(req.query.limite) || 10, 1), 50);
+  const limite = Math.min(Math.max(parseInt(req.query.limite) || 50, 1), 50);
   const offset = (pagina - 1) * limite;
 
   const condicoes = [];

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { API_URL } from "../config";
 
-function ListaDeProdutos({ aoSelecionarProduto }) {
+function ListaDeProdutos({ aoSelecionarProduto, versaoLista }) {
   const [produtos, setProdutos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [busca, setBusca] = useState("");
@@ -22,7 +22,7 @@ function ListaDeProdutos({ aoSelecionarProduto }) {
       setCarregando(false);
     }
     carregarProdutos();
-  }, [busca, categoria]);
+  }, [busca, categoria, versaoLista]);
 
   return (
     <div>
@@ -47,7 +47,7 @@ function ListaDeProdutos({ aoSelecionarProduto }) {
       >
         Limpar Filtos
       </button>
-<br />
+      <br />
       <small>Produtos encontrados: {produtos.length}</small>
 
       {carregando ? (
@@ -60,7 +60,7 @@ function ListaDeProdutos({ aoSelecionarProduto }) {
               onClick={() => aoSelecionarProduto(produto.id)}
             >
               {produto.nome} — R$ {produto.preco.toFixed(2)} — {produto.estoque}
-              :{produto.estoque < 10 ? " ESTOQUE BAIXO ⚠️" : ""}
+              {produto.estoque < 10 ? ": ESTOQUE BAIXO ⚠️" : ""}
             </li>
           ))}
         </ul>

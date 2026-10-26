@@ -1,11 +1,12 @@
 import { useState } from "react";
 
-function FormularioProduto({ token }) {
+function FormularioProduto({ token, aoCriar }) {
   const [nome, setNome] = useState("");
   const [preco, setPreco] = useState("");
   const [categoria, setCategoria] = useState("");
   const [estoque, setEstoque] = useState("");
   const [enviado, setEnviando] = useState(false);
+
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -34,7 +35,9 @@ function FormularioProduto({ token }) {
       setCategoria("");
       setEstoque("");
 
+      aoCriar()
       console.log(resposta.status);
+
     } finally {
         setEnviando(false)
     }
